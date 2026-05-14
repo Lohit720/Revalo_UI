@@ -39,15 +39,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-background text-foreground flex">
       {/* Sidebar */}
       <aside className="w-60 bg-secondary/50 border-r border-border flex flex-col fixed inset-y-0 z-10">
-        <div className="p-6">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-bold">
-              7
-            </div>
-            <h1 className="text-xl font-bold tracking-tight">Revalo</h1>
-          </div>
-          <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">
-            By 720 Degrees
+        <div className="px-5 py-5 border-b border-border">
+          <img
+            src="/logo-720.png"
+            alt="720 Degrees"
+            className="h-8 w-auto object-contain mb-3"
+          />
+          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">
+            Revalo Platform
           </p>
         </div>
 
@@ -60,8 +59,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 href={item.path}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? "bg-primary/10 text-primary border-l-2 border-primary shadow-[inset_0_0_20px_rgba(0,102,255,0.05)]"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    ? "bg-primary/10 text-primary border-l-2 border-primary shadow-[inset_0_0_20px_rgba(2,188,188,0.07)]"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <item.icon className={`w-4 h-4 ${isActive ? "text-primary" : ""}`} />
