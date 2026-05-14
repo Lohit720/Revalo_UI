@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "720 Degrees Revalo"
+version = "1.0.0"
+id = "artifacts/revalo"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19277
+
+[services.development]
+run = "pnpm --filter @workspace/revalo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/revalo", "run", "build" ]
+publicDir = "artifacts/revalo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19277"
+BASE_PATH = "/"

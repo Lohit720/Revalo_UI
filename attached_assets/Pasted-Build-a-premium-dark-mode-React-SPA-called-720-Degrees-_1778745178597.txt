@@ -1,0 +1,180 @@
+Build a premium dark-mode React SPA called "720 Degrees Revalo — AI-Powered Rebates Reconciliation & Validation Platform"
+
+Stack
+
+React 18 + Vite
+Tailwind CSS
+Recharts
+Lucide React
+Framer Motion
+
+
+Brand & Design
+Inspired by 720degrees.ai:
+
+Backgrounds: #080c18, #0d1221, cards #111827
+Borders: #1e2d4a, accent blue #0066ff / #1a7fff
+Font: Inter (Google Fonts)
+Glassmorphism cards with blue glow on hover
+Premium dark enterprise SaaS feel
+Framer Motion page transitions on every route
+
+
+Layout
+
+Fixed sidebar (240px): "Revalo" logo + "by 720 Degrees", nav items with Lucide icons, active state = blue left border + glow, bottom user card "Sarah Mitchell | Finance Admin"
+Top header: Page title | pulsing green "AI Engine: Active" pill | notification bell | user avatar
+Content area: animated page transitions
+
+
+Pages & Content
+
+1. Dashboard
+
+6 KPI cards:
+
+Total Claims Received: 1,284
+Auto-Validated: 94.2%
+Exceptions Flagged: 47
+Pending Approvals: 23
+SOH Claims in Queue: 18
+Estimated Rebate Value: $4.82M
+
+
+Workflow stepper (horizontal, 10 steps matching the exact platform workflow):
+Claims via Email → File Extraction & Validation → Parsing & Normalisation → Master Data Mapping → AI Categorisation → Automated Reconciliation → Stock & Returns Validation → Exception Identification → Workflow Approvals → Reports & Audit Logs
+Show steps 1–5 completed (green), step 6 active (pulsing blue), steps 7–10 pending (grey)
+Recent claims table: Claim ID | Wholesaler | Territory | Claim Type | Amount | Status badge
+Bar chart (Recharts): Claims by Category — Tender/Hospital | Retail | Distribution Fee | SOH
+
+
+2. Claims Ingestion Engine
+
+Info banner: "Rebate claim emails from wholesalers are automatically tracked. Attachments are extracted and validated without any manual upload."
+3 stat cards: Emails Tracked | Attachments Extracted | Duplicates Detected
+Email tracking table: Email ID | Wholesaler Sender | Received Time | Attachment Count | File Type (CSV/Excel/ZIP) | Territory | Extraction Status badge
+Below table: "Supported file types: CSV, Excel, ZIP, Multi-file territory submissions. All raw data stored immutably for audit."
+Duplicate detection panel: list of flagged duplicate submissions with original vs duplicate reference
+
+
+3. Master Data Management
+
+Info text: "Single source of truth replacing offline Excel-based pricing masters."
+5 tabs: Contract/Tender Pricing | Retail Pricing | SKU Mappings | Customer/Hospital Mappings | Distribution Fee Rules
+Each tab: searchable data table with relevant columns and Edit button per row
+Approval Matrix tab: shows business hierarchy routing rules
+Right panel: Maker-Checker Approval Queue — pending change requests with Approve / Reject buttons, Requested By, Old Value, New Value
+"Add Record" button opens modal form
+"View Audit Log" button opens slide-in drawer: Who | What Changed | Before | After | Timestamp
+RBAC role badge top-right: "Finance Admin"
+Version control indicator on each record: "v3 — last modified 12 May 2025"
+
+
+4. AI Categorisation & Validation Engine
+
+Info text: "Claims are automatically classified using NLP keyword matching, rules engine, historical pattern analysis, and deal description parsing."
+4 stat cards: Claims Categorised Today | NLP Avg Confidence | Rules Engine Hits | Manual Review Queue
+Main table: Claim Line ID | Deal Description | AI-Assigned Category | Confidence % (progress bar) | Validation Status | Override button
+Right panel (on row select): AI Insight Panel showing:
+
+NLP Keywords matched (blue pills): e.g. "tender", "hospital", "PBS", "contract"
+Rules triggered (checklist)
+Historical pattern: "89% of similar claims → Tender/Hospital"
+Confidence score gauge
+
+
+Categories used: Tender/Hospital | Retail | Distribution Fee | SOH — exactly these four, no others
+
+
+5. Automated Reconciliation Engine
+
+Info text: "Processes 100% of claim lines. Performs automated price lookup, calculates expected rebate values, validates distribution fees, detects pricing discrepancies, and applies threshold-based validations."
+4 summary cards: Total Lines Processed | Auto-Matched | Variance Detected | Threshold Breaches
+Color-coded table (green = Matched, amber = Variance, red = Threshold Breach):
+Claim Line ID | SKU | Wholesaler | Claimed Price | Contract Price | Expected Rebate | Claimed Rebate | Variance $ | Variance % | Status
+Row click opens modal: price lookup trace showing Contract ID, effective date, full calculation breakdown, variance reason
+Export button: "Download Reconciliation Report"
+
+
+6. SOH Validation Engine
+
+Info banner: "SOH (Stock on Hold) claims are processed bi-annually during PBS (Pharmaceutical Benefits Scheme) price reductions."
+Period selector: "H1 2025 (Jan–Jun)" / "H2 2024 (Jul–Dec)"
+4 stat cards: Total SOH Claims | Price Reduction Verified | Effective Date Valid | Qty Verified
+Validation table: SKU | Product Name | PBS Price Before | PBS Price After | Effective Date | Change Type | Qty Claimed | Qty Verified | Status badge
+Validations shown per row: ✓ Price Reduction Record | ✓ Effective Date | ✓ Quantity Accuracy | ✓ Change Type = "Decrease"
+Pie chart (Recharts): Verified vs Date Mismatch vs Qty Discrepancy vs Invalid Change Type
+
+
+7. Stock Reconciliation Engine
+
+Info text: "Validates whether wholesalers are claiming more products than they logically possess, using wholesaler stock reports cross-referenced with claims data."
+Two-panel layout:
+
+Left: Wholesaler Stock Report table — SKU | Opening Stock | Purchases In | Sales Out | Closing Stock | Report Date
+Right: Claims Submitted table — SKU | Claim Period | Qty Claimed | Claim Type
+
+
+Discrepancy table below: SKU | Closing Stock | Qty Claimed | Max Logically Claimable | Variance | Over-Claim Flag
+AI Anomaly Alerts panel (orange-bordered glass card):
+
+"Illogical inventory movement detected — SKU-AML-500 | Sigma Healthcare"
+"Over-claiming pattern identified — SKU-RVX-10 | API Healthcare — 340% above logical limit"
+"Suspicious stock behaviour — SKU-MTF-850 | Ebos Group — Closing stock reported as zero post-claim"
+Each alert has severity badge: Critical / High / Medium
+
+
+
+
+8. Returns Validation Engine
+
+Info banner: "Prevents double-dipping — where wholesalers receive both a rebate payment and a refund/credit note for the same products."
+4 summary cards: Returns Cross-Referenced | Double-Dip Detected | Missing Reversals | Duplicate Payout Flags
+Main table: Claim ID | SKU | Wholesaler | Rebate Paid | Return/Credit Note Ref | Credit Amount | Cross-Match Status
+Status types: Clean | Missing Reversal | Duplicate Payout | Partial Reversal — exactly these, no others
+Row click opens modal: side-by-side — Rebate Payment record (left) vs Credit Note record (right), with exception flag at bottom
+
+
+9. Workflow & Approval Automation
+
+Info text: "Replaces email-based approvals. Dynamic routing based on claim type, amount, and business hierarchy. Includes SLA tracking, notifications, and full approval audit trail."
+4-column Kanban: Pending Review | In Approval | Escalated | Approved
+Each card: Batch ID | Wholesaler | Amount | Claim Type badge | Assigned Approver | SLA countdown pill (green >24h, amber <24h, red <2h)
+Monetary threshold escalation note on Escalated column: "Escalated due to amount exceeding $250,000 threshold"
+Click card → slide-over panel:
+
+Claim batch summary
+Approval routing logic: "Claim Type: SOH | Amount: $328,000 → Escalated to Finance Director"
+Approval history timeline with avatars
+Comment/dispute thread (3 dummy entries)
+Action buttons: Approve | Reject | Escalate | Request More Info
+
+
+SLA breach alert banner if any item overdue
+
+
+10. Reporting & Audit Layer
+
+6 tabs:
+
+Reconciliation Report — claim-level reconciliation output table
+Variance Report — claims with variances, variance $ and %
+Exception Report — all flagged exceptions across all modules
+Stock Reconciliation Report — stock vs claims discrepancy summary
+PBS Disclosure Report — semi-annual government-ready export: SKU | Pack Quantities | Gross Sales | Net Sales | Reporting Period. "Submit to Government Portal" button (locked, tooltip: "Pending Finance Director approval")
+Audit Log — immutable log with green "Immutable" badge: Timestamp | User | Role | Action | Module | Before Value | After Value. No edit/delete actions visible.
+
+
+Each tab: date range filter + territory filter + Export CSV button
+Operational dashboard tab: health indicators (green/amber/red) per module
+
+
+Mock Data
+Wholesalers: Sigma Healthcare, API Healthcare, Clifford Hallam Healthcare, Symbion Pharmacy Services, Ebos Group, Chemist Warehouse Distribution
+SKUs: SKU-AML-500 (Amlodipine 5mg), SKU-RVX-10 (Rivaroxaban 10mg), SKU-ATV-40 (Atorvastatin 40mg), SKU-MTF-850 (Metformin 850mg), SKU-OMZ-20 (Omeprazole 20mg), SKU-SIM-40 (Simvastatin 40mg)
+Territories: NSW, VIC, QLD, WA, SA, TAS
+Dollar values: $5,000 – $485,000
+Generate 50 claims minimum across all four categories
+
+Footer
+© 2025 720 Degrees | Revalo — AI-Powered Rebates Reconciliation & Validation Platform | v1.0.0
