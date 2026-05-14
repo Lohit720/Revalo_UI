@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground flex">
       {/* Sidebar */}
-      <aside className="w-60 bg-secondary/50 border-r border-border flex flex-col fixed inset-y-0 z-10">
+      <aside className="w-60 border-r border-sidebar-border flex flex-col fixed inset-y-0 z-10" style={{ background: "linear-gradient(180deg, #0a1f1f 0%, #051414 60%, #030e0e 100%)" }}>
         <div className="px-5 py-5 border-b border-border">
           <img
             src="/logo-720.png"
